@@ -1,4 +1,4 @@
-ython Workout Tracker
+Python Workout Tracker
 
 A workout tracking application built with Python that allows users to record exercises and keep track of their workout sessions.
 
