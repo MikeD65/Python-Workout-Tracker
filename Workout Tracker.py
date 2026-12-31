@@ -2,11 +2,19 @@
 def enterWorkout():
     date =input("Enter date (mm-dd-yyyy):")
     
-    with open("History.txt","a") as file:
-        file.write(date+".txt\n")
+    try:
+        with open("History.txt","r") as file:
+            saved = file.read().splitlines()
+    except FileNotFoundError:
+        saved = []
+
+    if date+".txt" not in saved:
+        with open("History.txt","a") as file:
+            file.write(date+".txt\n")
     
-    with open(date+".txt","w") as file:
-        file.write("Date: "+date+"\n\n")        
+    with open(date+".txt","a") as file:
+        if file.tell() == 0:
+            file.write("Date: "+date+"\n\n")       
         continueWorkout = True
         while(continueWorkout == True):
             print("\nAdd a workout or end session?")
@@ -85,14 +93,16 @@ def enterHistory():
                 break
         except FileNotFoundError:
             print("No History yet.")
-            main()
+            return
     
     for x in range(len(history)):
         print(str(x+1) + ") " + history[x])
     while True:
         try:
             choice = int(input("Choose a file number: "))
-            break
+            if 1 <= choice <= len(history):
+                break
+            print("That number isn't on the list.\n")
         except ValueError:
             print("Please enter a number.\n")
 
